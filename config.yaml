@@ -1,0 +1,47 @@
+# Konfiguracja sterowania Blobby Volley (www.blobby-online.com)
+# Ustawiamy te same klawisze co w grze (Ustawienia -> Controls)
+
+camera:
+  index: 0  
+  height: 720
+  fps: 30
+
+
+keys:
+  left: left
+  right: right
+  jump: up
+  special: space
+
+# Gracz 0 = ruch (lewo/prawo), Gracz 1 = skok + bonus
+players:
+  movement_face_index: 0   # lewa twarz w kadrze
+  action_face_index: 1     # prawa twarz w kadrze
+
+# Progi detekcji 
+thresholds:
+  head_tilt_deg: 10.0        # próg po kalibracji M; na overlay: kat= (~0 = idle)
+  invert_movement: false     # true = zamień lewo/prawo (lustrzana kamera)
+  mouth_open_ratio: 0.55     # MAR - otwarcie ust -> skok
+  blink_ear: 0.18            # EAR - mrugnięcie -> skok (alternatywa)
+  eyebrow_raise: 0.025       # uniesienie brwi -> skok (alternatywa)
+  idle_hold_frames: 8        # klatki w strefie neutralnej -> idle
+  debounce_frames: 3         # anty-drganie sygnału
+  cooldown_jump_ms: 400      # minimalny odstęp między skokami
+  cooldown_special_ms: 1500  # odstęp między bonusami
+
+bonus:
+  
+  enabled: true
+  model_path: data/models/bonus_classifier.joblib
+  min_confidence: 0.75
+  classes:
+    - neutral
+    - tongue_out
+    - wink_left
+    - wink_right
+
+overlay:
+  show_landmarks: true
+  show_fps: true
+  font_scale: 0.6
